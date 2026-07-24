@@ -7,6 +7,7 @@ export interface Transaction {
   description: string;
   tag?: string;
   date: string;
+  createdAt: number;
 }
 
 export interface Account {

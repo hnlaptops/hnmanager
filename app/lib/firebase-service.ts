@@ -43,7 +43,7 @@ export function subscribeAccounts(onData: (accounts: Account[]) => void): () => 
       emit();
     });
 
-    const txQuery = query(collection(db, "accounts", id, "transactions"), orderBy("date", "desc"));
+    const txQuery = query(collection(db, "accounts", id, "transactions"), orderBy("createdAt", "desc"));
     const txUnsub = onSnapshot(txQuery, (snap) => {
       state.get(id)!.transactions = snap.docs.map((d) => ({
         id: d.id,
@@ -92,6 +92,7 @@ export async function addTransactionToFirestore(
     description,
     tag: tag || "",
     date: formatDate(new Date()),
+    createdAt: Date.now(),
   };
 
   const txRef = await addDoc(txCollection, transaction);
@@ -135,6 +136,7 @@ export async function editBalanceOnFirestore(accountId: AccountId, newBalance: n
     description: "edited",
     tag: "",
     date: formatDate(new Date()),
+    createdAt: Date.now(),
   };
 
   await addDoc(txCollection, transaction);

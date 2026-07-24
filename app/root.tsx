@@ -24,6 +24,12 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const today = new Date().toLocaleDateString("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
     <html lang="en">
       <head>
@@ -33,6 +39,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
+        <header className="border-b border-gray-200 bg-white">
+          <div className="flex items-center justify-center px-6 py-3">
+            <p className="text-sm font-medium text-gray-600">{today}</p>
+          </div>
+        </header>
         {children}
         <ScrollRestoration />
         <Scripts />

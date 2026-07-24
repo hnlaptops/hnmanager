@@ -4,6 +4,7 @@ import type { Route } from "./+types/home";
 import { AccountCard } from "~/components/AccountCard";
 import { TransactionModal } from "~/components/TransactionModal";
 import { useFinance } from "~/lib/finance";
+import { clearAllData } from "~/lib/clear-all";
 import { ACCOUNTS } from "~/lib/types";
 import type { AccountId, ModalMode } from "~/lib/types";
 
@@ -45,6 +46,14 @@ export default function Home() {
   });
   const statementRows = withBalance.reverse();
 
+  async function handleClearAll() {
+    const password = prompt("Enter password to clear all data:");
+    if (password !== "1973") return;
+    if (confirm("Clear all transactions and reset balances to 0?")) {
+      await clearAllData();
+    }
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="border-b border-gray-200 bg-white">
@@ -57,12 +66,20 @@ export default function Home() {
               All Statements
             </Link>
           </div>
-          <p className="text-sm text-gray-500">
-            Total:{" "}
-            <span className="font-bold text-gray-900">
-              Rs. {totalBalance.toLocaleString("en-US")}
-            </span>
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-sm text-gray-500">
+              Total:{" "}
+              <span className="font-bold text-gray-900">
+                Rs. {totalBalance.toLocaleString("en-US")}
+              </span>
+            </p>
+            <button
+              onClick={handleClearAll}
+              className="rounded-lg border border-red-400 bg-white px-3 py-1.5 text-xs font-semibold text-red-500 hover:bg-red-50"
+            >
+              Clear All
+            </button>
+          </div>
         </div>
       </header>
 

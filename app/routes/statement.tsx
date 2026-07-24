@@ -38,13 +38,7 @@ export default function Statement() {
         )
       )
     : allTransactions
-  ).sort((a, b) => {
-    const da = a.date.split("/").reverse().join("-");
-    const db = b.date.split("/").reverse().join("-");
-    const dateCmp = db.localeCompare(da);
-    if (dateCmp !== 0) return dateCmp;
-    return b.id.localeCompare(a.id);
-  });
+  ).sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
 
   return (
     <div className="min-h-screen bg-gray-50">
